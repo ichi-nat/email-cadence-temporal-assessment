@@ -1,0 +1,21 @@
+{
+  "name": "cadence-temporal-assessment",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:contracts": "npm run build -w @repo/contracts",
+    "postinstall": "npm run build:contracts",
+    "predev": "npm run build:contracts",
+    "dev": "concurrently -n web,api,worker -c auto \"npm run dev:web\" \"npm run dev:api\" \"npm run dev:worker\"",
+    "dev:web": "npm run dev -w @repo/web",
+    "dev:api": "npm run dev -w @repo/api",
+    "dev:worker": "npm run dev -w @repo/worker"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.5"
+  }
+}
